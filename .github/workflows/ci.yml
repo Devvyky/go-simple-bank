@@ -52,9 +52,9 @@ jobs:
           psql -h localhost -U postgres -d simple_bank -c "SELECT version();"
 
       - name: Run migrations
-        run: |
-          export PGPASSWORD=postgres
-          make migrateup
+        run: make migrateup
 
       - name: Test
-        run: make test
+        run: |
+          export PGPASSWORD=postgres
+          make test

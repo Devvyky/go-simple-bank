@@ -45,17 +45,8 @@ jobs:
           sudo mv migrate /usr/bin/
           which migrate
 
-      - name: Debug PostgreSQL connection
-        run: |
-          export PGPASSWORD=postgres
-          echo "Connection URL: postgresql://postgres:postgres@localhost:5432/simple_bank?sslmode=disable"
-          psql -h localhost -U postgres -d simple_bank -c "SELECT version();"
-
       - name: Run migrations
         run: make migrateup
 
       - name: Test
-        run: |
-          export PGPASSWORD=postgres
-          echo "PGPASSWORD environment variable: $PGPASSWORD"
-          make test
+        run: make test

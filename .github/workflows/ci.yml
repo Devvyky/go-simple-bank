@@ -47,12 +47,14 @@ jobs:
 
       - name: Debug PostgreSQL connection
         run: |
-          # export PGPASSWORD=postgres
+          export PGPASSWORD=postgres
           echo "Connection URL: postgresql://postgres:postgres@localhost:5432/simple_bank?sslmode=disable"
           psql -h localhost -U postgres -d simple_bank -c "SELECT version();"
 
       - name: Run migrations
-        run: make migrateup
+        run: |
+          export PGPASSWORD=postgres
+          make migrateup
 
       - name: Test
         run: make test

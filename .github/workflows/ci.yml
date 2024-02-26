@@ -55,4 +55,7 @@ jobs:
         run: make migrateup
 
       - name: Test
-        run: make test
+        run: |
+          export PGPASSWORD=postgres
+          echo "PGPASSWORD environment variable: $PGPASSWORD"
+          make test
